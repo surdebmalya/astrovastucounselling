@@ -5,11 +5,42 @@
   <title>রেজিস্ট্রেশন লিংক খোলা হচ্ছে</title><link rel="stylesheet" href="./assets/landing.css">
 </head>
 <body class="redirect-page">
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1782023296409415&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
   <main class="redirect-card"><p class="eyebrow">Premium কোর্স · বিশেষ কর্মশালা</p><h1>আপনার রেজিস্ট্রেশন লিংক খোলা হচ্ছে</h1><p>এক মুহূর্তের মধ্যে আপনাকে Premium WhatsApp গ্রুপে নিয়ে যাওয়া হবে।</p><div class="count-circle" id="countdown" aria-live="polite">১</div><p class="redirect-status" id="statusText">WhatsApp খোলা হচ্ছে…</p><a class="cta" href="https://chat.whatsapp.com/EQuTgU7tFs8Je0VsJvYAbQ">এখনই WhatsApp গ্রুপে যোগ দিন</a><p>স্বয়ংক্রিয়ভাবে না খুললে উপরের বাটনটি চাপুন।</p></main>
   <script>
     const targetUrl='https://chat.whatsapp.com/EQuTgU7tFs8Je0VsJvYAbQ';
-    setTimeout(()=>{document.getElementById('countdown').textContent='০';document.getElementById('statusText').textContent='এখন আপনাকে WhatsApp গ্রুপে নেওয়া হচ্ছে…';window.location.replace(targetUrl);},1200);
-    setTimeout(()=>{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1467019555437463');fbq('trackCustom','redirection-page-view-for-webinar-whatsapp-group-joining');},0);
+    let hasRedirected=false;
+    const redirectToWhatsApp=()=>{
+      if(hasRedirected)return;
+      hasRedirected=true;
+      document.getElementById('countdown').textContent='০';
+      document.getElementById('statusText').textContent='এখন আপনাকে WhatsApp গ্রুপে নেওয়া হচ্ছে…';
+      window.location.replace(targetUrl);
+    };
+
+    const pixelScript=document.createElement('script');
+    pixelScript.async=true;
+    pixelScript.src='https://connect.facebook.net/en_US/fbevents.js';
+    const pixelQueue=function(){pixelQueue.callMethod?pixelQueue.callMethod.apply(pixelQueue,arguments):pixelQueue.queue.push(arguments);};
+    pixelQueue.queue=[];
+    pixelQueue.push=pixelQueue;
+    pixelQueue.loaded=true;
+    pixelQueue.version='2.0';
+    window.fbq=pixelQueue;
+    window._fbq=pixelQueue;
+    window.fbq('init','1782023296409415');
+    window.fbq('track','PageView');
+    window.fbq('trackCustom','WebinarWhatsAppRedirect',{
+      event_label:'webinar-ad-registration-redirection',
+      source_page:'webinar-redirection',
+      destination:'whatsapp'
+    });
+    // Allow the queued events to leave the page before the WhatsApp redirect.
+    pixelScript.addEventListener('load',()=>setTimeout(redirectToWhatsApp,850),{once:true});
+    document.head.appendChild(pixelScript);
+
+    // Preserve the redirect when Meta is blocked or unusually slow.
+    setTimeout(redirectToWhatsApp,2000);
   </script>
 </body>
 </html>
